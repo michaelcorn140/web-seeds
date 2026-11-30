@@ -1294,6 +1294,8 @@ body:has(#home:not([hidden]) #top:not([hidden])) nav.topbar{background:#f4f1ec;-
 @keyframes lbar{from{transform:scaleX(0)}}
 @media (max-width:600px){.band.top .lbar{height:4px}}
 @media (prefers-reduced-motion:reduce){.band.top .lbar i{animation:none}}
+/* mobile: nothing on top of the home illustration */
+@media (max-width:760px){.band.top .cap{display:none}.band.top img{object-fit:contain}.intro{padding-top:32px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
