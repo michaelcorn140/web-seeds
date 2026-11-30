@@ -1288,6 +1288,36 @@ nav.topbar::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;wid
 @media (prefers-reduced-motion:reduce){.band.top .lbar i{animation:none}}
 /* mobile: nothing on top of the home illustration */
 @media (max-width:760px){.band.top .cap{display:none}.band.top img{object-fit:contain}.intro{padding-top:32px}}
+/* ---------- services: simple stacked list ---------- */
+#layanan .sz-ban,#layanan .sz-tabs,#layanan .sz-grid{display:none}
+.sl-head{text-align:center;max-width:620px;margin:0 auto clamp(30px,4vw,48px)}
+.sl-eye{display:inline-block;font:600 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.sl-head h2{font-size:clamp(44px,6vw,84px);line-height:.95;letter-spacing:-.04em;margin:0 0 14px}
+.sl-head p{margin:0;color:var(--muted);font-size:clamp(15px,1.3vw,17px)}
+.sl{list-style:none;margin:0 auto;padding:0;max-width:860px;display:grid;gap:10px}
+.sl-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto 28px;align-items:center;gap:16px;padding:18px 22px;border:1.5px solid var(--paper);border-radius:10px;text-decoration:none;color:var(--paper);position:relative;overflow:hidden;isolation:isolate;transition:color .35s,border-color .35s}
+.sl-row::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.sl-row:hover::before,.sl-row:focus-visible::before{transform:none}
+.sl-row:hover,.sl-row:focus-visible{color:#fff;border-color:var(--red)}
+.sl-no{font:600 12px var(--mono);color:var(--muted);transition:color .35s}
+.sl-row:hover .sl-no{color:rgba(255,255,255,.8)}
+.sl-t{display:grid;gap:3px;min-width:0}
+.sl-t b{font:900 clamp(17px,1.7vw,22px)/1.1 var(--display);text-transform:uppercase;letter-spacing:-.01em}
+.sl-t small{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);transition:color .35s}
+.sl-row:hover .sl-t small,.sl-row:hover .sl-p small{color:rgba(255,255,255,.8)}
+.sl-p{text-align:right;font:800 clamp(15px,1.4vw,18px) var(--display);white-space:nowrap}
+.sl-p small{display:block;font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:color .35s}
+.sl-ar{font-size:18px;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.sl-row:hover .sl-ar{transform:translateX(4px)}
+.sl-row.soon{border-style:dashed}
+.sl-foot{text-align:center;margin:28px 0 0;color:var(--muted);font-size:14px}
+.sl-foot a{color:var(--red);font-weight:600;text-decoration:none}
+@media (max-width:600px){
+ .sl-row{grid-template-columns:26px minmax(0,1fr) auto;gap:10px;padding:14px 14px}
+ .sl-ar{display:none}
+ .sl-t b{font-size:15px}.sl-t small{font-size:9.5px}
+ .sl-p{font-size:14px}.sl-p small{font-size:8.5px}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1340,6 +1370,9 @@ nav.topbar::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;wid
 
 <section class="svc3" id="layanan" data-pg="layanan">
   <div class="wrap">
+    <div class="sl-head"><span class="sl-eye">Sample prices</span><h2>Services<span class="dot">.</span></h2><p>Pick what you need. One team, one style, from sketch to final file.</p></div>
+    <ol class="sl" id="sl"></ol>
+    <p class="sl-foot">Not sure which one fits? <a href="#pesan">See how to order →</a></p>
     <div class="sz-ban">
       <div class="sz-ban-tx"><span class="sz-eye"><span class="tag">sample prices</span></span><h2>Services</h2><p>Live2D, illustration, backgrounds and stingers for creators and VTubers.</p><a class="btn red" href="#pesan">Order <span aria-hidden="true">→</span></a></div>
       <span class="sz-wm" aria-hidden="true">ꦮꦶꦗꦶ</span>
@@ -1609,6 +1642,9 @@ nav.topbar::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;wid
       {c:'stg',t:'Logo Stinger',p:'Rp 500,000',soon:1,d:'A 1–2 second transition built around your logo, ready for OBS.',inc:['1–2 seconds','Transparent WebM','OBS ready','1–2 weeks']},
       {c:'stg',t:'Mascot Stinger',p:'Rp 750,000',soon:1,d:'Your mascot or chibi animated into a short stream transition.',inc:['1–2 seconds','Transparent WebM','Sound optional','2–3 weeks']}];
     const name=Object.fromEntries(CATS),tabs=document.getElementById('sz-tabs'),grid=document.getElementById('sz-grid');
+    /* simple stacked list */
+    (()=>{const sl=document.getElementById('sl');if(!sl)return;
+      sl.innerHTML=PK.map((v,i)=>`<li><a class="sl-row${v.soon?' soon':''}" href="#pesan"><span class="sl-no">${String(i+1).padStart(2,'0')}</span><span class="sl-t"><b>${v.t}</b><small>${name[v.c]}${v.soon?' · samples soon':''}</small></span><span class="sl-p"><small>from</small>${v.p}</span><span class="sl-ar" aria-hidden="true">→</span></a></li>`).join('')})();
     tabs.innerHTML=CATS.map(([k,v])=>`<button type="button" role="tab" data-f="${k}">${v}</button>`).join('');
     function show(f){
       [...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.f===f));
