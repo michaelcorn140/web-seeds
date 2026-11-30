@@ -1275,6 +1275,9 @@ nav.topbar::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;wid
 @keyframes mq{to{transform:translateX(-100%)}}
 @media (max-width:600px){.mq{padding:9px 0}.mq-t{font-size:11px;gap:16px;padding-right:16px}}
 @media (prefers-reduced-motion:reduce){.mq-t{animation:none}}
+/* home banner: show the whole illustration (2:1), no crop */
+.band.top{height:auto;aspect-ratio:2/1;max-height:none}
+.band.top img{inset:0;height:100%;object-fit:cover;object-position:center!important;transform:none!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
