@@ -1321,6 +1321,20 @@ nav.topbar::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;wid
 /* clean white + #f00000 */
 :root{--ink:#ffffff;--ink-2:#f5f5f5;--ink-3:#e5e5e5;--red:#f00000;--line:#ececec}
 body::after{opacity:0}
+/* ---------- sign in as a pop-up ---------- */
+main.login{position:fixed;inset:0;z-index:95;min-height:0;padding:16px;display:grid;place-items:center;background:rgba(15,15,15,.45);backdrop-filter:blur(6px);overflow-y:auto;animation:lgFade .25s ease both}
+main.login[hidden]{display:none}
+main.login .lg-grid{position:relative;display:block;width:min(420px,100%);max-width:none;padding:0;margin:auto}
+main.login .lg-art{display:none}
+main.login .lg-box{padding:54px 26px 26px;border-radius:16px;box-shadow:0 30px 80px -20px rgba(0,0,0,.35);animation:lgPop .35s cubic-bezier(.16,1,.3,1) both}
+main.login .lg-box h2,main.login .lg-box h3{font-size:26px}
+main.login .lg-box label:has(#su-handle),main.login .lg-box .avs,main.login .lg-box .proto{display:none}
+.lg-x{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:var(--ink-2);color:var(--paper);font-size:20px;line-height:1;cursor:pointer}
+.lg-x:hover{background:var(--red);color:#fff}
+body.lg-open{overflow:hidden}
+@keyframes lgFade{from{opacity:0}}
+@keyframes lgPop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@media (prefers-reduced-motion:reduce){main.login,main.login .lg-box{animation:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1585,6 +1599,7 @@ body::after{opacity:0}
 
 <main id="masuk" class="login" hidden>
   <div class="wrap lg-grid">
+    <button type="button" class="lg-x" id="lg-x" aria-label="Close">×</button>
     <div class="lg-art">
       <img src="featured.jpg" alt="" aria-hidden="true">
       <div class="lg-copy">
@@ -1689,9 +1704,12 @@ body::after{opacity:0}
   const ACC={db:null,uid:null,me:null,admin:false,state:'loading',players:[],orders:[],out:false,flash:'',adminResolved:false};
   const loginView=document.getElementById('masuk');
   const akunView=document.getElementById('akun'),adminView=document.getElementById('admin');
+  let bgH='';
   const doRoute=()=>{let h=location.hash;if(h==='#admin'&&ACC.adminResolved&&!ACC.admin){h='';location.hash=''}
-    const g=h==='#gacha',l=h==='#masuk',a=h==='#akun',ad=h==='#admin';
-    home.hidden=g||l||a||ad;gacha.hidden=!g;loginView.hidden=!l;akunView.hidden=!a;adminView.hidden=!ad;
+    const l=h==='#masuk';if(!l)bgH=h;else h=bgH;
+    const g=h==='#gacha',a=h==='#akun',ad=h==='#admin';
+    home.hidden=g||a||ad;gacha.hidden=!g;loginView.hidden=!l;akunView.hidden=!a;adminView.hidden=!ad;
+    document.body.classList.toggle('lg-open',l);if(l){document.body.classList.toggle('menu-open',false);setTimeout(()=>{const i=loginView.querySelector('input');if(i)i.focus({preventScroll:true})},60);return}
     // every nav item is its own page
     const pg=['#layanan','#karya','#tim','#pesan'].includes(h)?h.slice(1):'home';
     home.querySelectorAll('[data-pg]').forEach(el=>{el.hidden=el.dataset.pg!==pg});
@@ -1700,12 +1718,17 @@ body::after{opacity:0}
     requestAnimationFrame(()=>scrollTo(0,0));document.getElementById('udrop').hidden=true;document.getElementById('ubtn').setAttribute('aria-expanded','false');};
   /* page change: smooth cross-fade (View Transitions) + fade-up of the new page */
   const RM=matchMedia('(prefers-reduced-motion: reduce)');let lastH=null;
-  const pageKey=()=>{const h=location.hash;return ['#gacha','#masuk','#akun','#admin','#layanan','#karya','#tim','#pesan'].includes(h)?h:'home'};
+  const pageKey=()=>{const h=location.hash;if(h==='#masuk')return lastH||'home';return ['#gacha','#akun','#admin','#layanan','#karya','#tim','#pesan'].includes(h)?h:'home'};
   const route=()=>{const k=pageKey(),changed=lastH!==null&&k!==lastH;lastH=k;
     if(!changed||RM.matches){doRoute();return}
     const after=()=>{const v=[...document.querySelectorAll('#home [data-pg]:not([hidden]),body>main:not([hidden])')];
       v.forEach(el=>{el.classList.remove('pg-in');void el.offsetWidth;el.classList.add('pg-in')})};
     if(document.startViewTransition){document.startViewTransition(()=>{doRoute();after()})}else{doRoute();after()}};
+  /* sign-in pop-up: close */
+  (()=>{const close=()=>{if(location.hash==='#masuk')location.hash=bgH||'#'};
+    document.getElementById('lg-x').onclick=close;
+    loginView.addEventListener('click',e=>{if(e.target===loginView)close()});
+    addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash==='#masuk')close()})})();
   addEventListener('hashchange',route);route();
   /* scroll reveal */
   (()=>{if(RM.matches||!('IntersectionObserver' in window))return;
