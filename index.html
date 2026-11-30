@@ -1278,6 +1278,19 @@ nav.topbar::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;wid
 /* home banner: show the whole illustration (2:1), no crop */
 .band.top{height:auto;aspect-ratio:2/1;max-height:none}
 .band.top img{inset:0;height:100%;object-fit:cover;object-position:center!important;transform:none!important}
+/* home: whole page on the illustration's red */
+.band.top::after{display:none}
+body:has(#home:not([hidden]) #top:not([hidden])){--ink:#df1d51;--ink-2:#c9184a;--ink-3:rgba(255,255,255,.28);--paper:#fff;--gray:rgba(255,255,255,.9);--muted:rgba(255,255,255,.75);background:#df1d51}
+body:has(#home:not([hidden]) #top:not([hidden])) nav.topbar{background:rgba(223,29,81,.94);border-bottom-color:rgba(255,255,255,.18)}
+body:has(#home:not([hidden]) #top:not([hidden])) nav.topbar::after{background:#fff}
+body:has(#home:not([hidden]) #top:not([hidden])) .navlogo{filter:brightness(0) invert(1)}
+body:has(#home:not([hidden]) #top:not([hidden])) .topbar .navlinks .gl{color:#ffd76a!important}
+body:has(#home:not([hidden]) #top:not([hidden])) .intro .salam b,body:has(#home:not([hidden]) #top:not([hidden])) .intro h2 .dot,body:has(#home:not([hidden]) #top:not([hidden])) .fmini small b{color:#fff}
+body:has(#home:not([hidden]) #top:not([hidden])) .btn.red,body:has(#home:not([hidden]) #top:not([hidden])) #navlogin{background:#fff;border-color:#fff;color:#df1d51}
+body:has(#home:not([hidden]) #top:not([hidden])) .btn.red::before{background:#171616}
+body:has(#home:not([hidden]) #top:not([hidden])) .btn.red:hover{background:#fff;color:#fff!important;border-color:#171616!important}
+body:has(#home:not([hidden]) #top:not([hidden])) .btn:not(.red):hover{color:#df1d51!important}
+body:has(#home:not([hidden]) #top:not([hidden])) .band.top .cap{background:#fff;color:#df1d51}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1315,8 +1328,6 @@ nav.topbar::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;wid
 
 
 <div class="band top" data-pg="home" id="top"><img class="par" src="hero.jpg" alt="Anime illustration of a pink-haired swordswoman in a red kimono raising a katana against a red background" style="object-position:60% 12%"><span class="cap">Seeds Studio · Jogja</span></div>
-
-<div class="mq" data-pg="home" aria-hidden="true"><div class="mq-t"><span>Live2D Models</span><i>✦</i><span>Anime Illustration</span><i>✦</i><span>Backgrounds</span><i>✦</i><span>Stream Stingers</span><i>✦</i><span>Made in Yogyakarta</span><i>✦</i><span>Live2D Models</span><i>✦</i><span>Anime Illustration</span><i>✦</i><span>Backgrounds</span><i>✦</i><span>Stream Stingers</span><i>✦</i><span>Made in Yogyakarta</span><i>✦</i></div><div class="mq-t"><span>Live2D Models</span><i>✦</i><span>Anime Illustration</span><i>✦</i><span>Backgrounds</span><i>✦</i><span>Stream Stingers</span><i>✦</i><span>Made in Yogyakarta</span><i>✦</i><span>Live2D Models</span><i>✦</i><span>Anime Illustration</span><i>✦</i><span>Backgrounds</span><i>✦</i><span>Stream Stingers</span><i>✦</i><span>Made in Yogyakarta</span><i>✦</i></div></div>
 
 <section class="intro" id="tentang" data-pg="home">
   <i class="batik l" aria-hidden="true"></i><i class="batik r" aria-hidden="true"></i>
