@@ -1335,6 +1335,21 @@ body.lg-open{overflow:hidden}
 @keyframes lgFade{from{opacity:0}}
 @keyframes lgPop{from{opacity:0;transform:translateY(14px) scale(.98)}}
 @media (prefers-reduced-motion:reduce){main.login,main.login .lg-box{animation:none}}
+
+/* Terms of Service */
+.tos-l{list-style:none;margin:0 auto;padding:0;max-width:860px;display:grid;gap:10px}
+.tos-l details{border:1.5px solid var(--ink-3);border-radius:10px;transition:border-color .3s}
+.tos-l details[open],.tos-l details:hover{border-color:var(--red)}
+.tos-l summary{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;align-items:center;gap:16px;padding:18px 22px;cursor:pointer;list-style:none}
+.tos-l summary::-webkit-details-marker{display:none}
+.tos-l summary b{font-size:clamp(16px,1.4vw,19px);font-weight:600}
+.tos-l .sl-no{font:700 12px var(--mono);color:var(--red);letter-spacing:.1em}
+.tos-pl{position:relative;width:14px;height:14px;justify-self:end}
+.tos-pl::before,.tos-pl::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;background:var(--red);transition:transform .3s}
+.tos-pl::after{transform:rotate(90deg)}
+details[open] .tos-pl::after{transform:none}
+.tos-l p{margin:0;padding:0 22px 20px 82px;color:var(--muted);line-height:1.6;font-size:15px}
+@media (max-width:600px){.tos-l summary{grid-template-columns:26px minmax(0,1fr) 16px;gap:10px;padding:14px}.tos-l p{padding:0 14px 16px 50px;font-size:14px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1346,7 +1361,7 @@ body.lg-open{overflow:hidden}
 <nav class="topbar">
   <div class="tb">
     <a class="navlogo" href="#top" aria-label="Seeds Studio home"><i class="frog" aria-hidden="true"></i><span>Seeds<br>Studio.</span></a>
-    <div class="navlinks" id="tbMenu"><a href="#layanan">Services</a><a href="#karya">Gallery</a><a href="#tim">Team</a><a href="#pesan">How to order</a><a href="#gacha" class="gl">Gacha ✦</a><div class="mn-foot"><a href="https://x.com" target="_blank" rel="noopener">X</a><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a><a href="https://vgen.co" target="_blank" rel="noopener">VGen</a><small>Seeds Studio © 2026<br>Made in Yogyakarta, Indonesia</small></div></div>
+    <div class="navlinks" id="tbMenu"><a href="#layanan">Services</a><a href="#karya">Gallery</a><a href="#tim">Team</a><a href="#pesan">Terms of Service</a><a href="#gacha" class="gl">Gacha ✦</a><div class="mn-foot"><a href="https://x.com" target="_blank" rel="noopener">X</a><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a><a href="https://vgen.co" target="_blank" rel="noopener">VGen</a><small>Seeds Studio © 2026<br>Made in Yogyakarta, Indonesia</small></div></div>
     <div class="navr">
       <div class="umenu" id="umenu">
         <a class="btn red" href="#masuk" id="navlogin">Sign in</a>
@@ -1389,7 +1404,7 @@ body.lg-open{overflow:hidden}
   <div class="wrap">
     <div class="sl-head"><span class="sl-eye">Sample prices</span><h2>Services<span class="dot">.</span></h2><p>Pick what you need. One team, one style, from sketch to final file.</p></div>
     <ol class="sl" id="sl"></ol>
-    <p class="sl-foot">Not sure which one fits? <a href="#pesan">See how to order →</a></p>
+    <p class="sl-foot">Before ordering, please read our <a href="#pesan">Terms of Service →</a></p>
     <div class="sz-ban">
       <div class="sz-ban-tx"><span class="sz-eye"><span class="tag">sample prices</span></span><h2>Services</h2><p>Live2D, illustration, backgrounds and stingers for creators and VTubers.</p><a class="btn red" href="#pesan">Order <span aria-hidden="true">→</span></a></div>
       <span class="sz-wm" aria-hidden="true">ꦮꦶꦗꦶ</span>
@@ -1460,15 +1475,11 @@ body.lg-open{overflow:hidden}
   </div>
 </section>
 
-<section class="order" id="pesan" data-pg="pesan">
+<section class="order tos" id="pesan" data-pg="pesan">
   <div class="wrap">
-    <div class="sec-head"><div><h2>How to Order</h2><p>Four simple steps. Ordering <b>needs no account</b>; accounts are only for <a href="#gacha">Seeds Gacha</a>.</p></div><a class="btn red" href="https://vgen.co" target="_blank" rel="noopener">Order on VGen <span aria-hidden="true">→</span></a></div>
-    <ol class="steps4">
-      <li><strong>Send a brief</strong><span>DM us on X / Instagram or send a request on VGen.</span></li>
-      <li><strong>Get a quote</strong><span>Pay a 50% deposit to secure your slot in the queue.</span></li>
-      <li><strong>Review the sketch</strong><span>Request revisions before we move on to rendering.</span></li>
-      <li><strong>Receive your files</strong><span>Pay the balance and the final files are sent right away.</span></li>
-    </ol>
+    <div class="sl-head"><span class="tag">Before you order</span><h2>Terms of Service.</h2><p>Please read these before placing a commission. Ordering needs no account.</p></div>
+    <ol class="tos-l"><li><details><summary><span class="sl-no">01</span><b>General</b><span class="tos-pl" aria-hidden="true"></span></summary><p>By placing a commission with Seeds Studio you agree to these terms. We can decline any request, and we start work only after the brief and price are agreed in writing.</p></details></li><li><details><summary><span class="sl-no">02</span><b>Payment</b><span class="tos-pl" aria-hidden="true"></span></summary><p>Prices are listed in USD. A 50% deposit secures your slot in the queue, and the balance is paid before the final files are sent. Payment goes through VGen or the method we agree on in chat.</p></details></li><li><details><summary><span class="sl-no">03</span><b>Process & timeline</b><span class="tos-pl" aria-hidden="true"></span></summary><p>You get a sketch to review before we render. An estimated finish date comes with your quote. If the date has to move, we will tell you as early as we can.</p></details></li><li><details><summary><span class="sl-no">04</span><b>Revisions</b><span class="tos-pl" aria-hidden="true"></span></summary><p>Small changes are free at the sketch stage. Big changes after the sketch is approved, or any change after rendering, may cost extra. We will always tell you the price first.</p></details></li><li><details><summary><span class="sl-no">05</span><b>Refunds</b><span class="tos-pl" aria-hidden="true"></span></summary><p>Full refund if we have not started yet. Partial refund after the sketch, based on the work done. No refund once the final files are delivered.</p></details></li><li><details><summary><span class="sl-no">06</span><b>Usage & rights</b><span class="tos-pl" aria-hidden="true"></span></summary><p>You can use the work for personal use, streaming and monetized content. Merch and other commercial use need a separate fee. Seeds Studio keeps the copyright and may show the work in our gallery unless you ask for privacy when ordering.</p></details></li><li><details><summary><span class="sl-no">07</span><b>What we don't take</b><span class="tos-pl" aria-hidden="true"></span></summary><p>NSFW, hateful content, and copies of another artist's style or existing characters you don't own the rights to.</p></details></li><li><details><summary><span class="sl-no">08</span><b>Contact</b><span class="tos-pl" aria-hidden="true"></span></summary><p>Questions about these terms? Message us on X, Instagram or VGen before you order.</p></details></li></ol>
+    <p class="sl-foot">Last updated 1 December 2026 · <a href="https://vgen.co" target="_blank" rel="noopener">Order on VGen →</a></p>
   </div>
 </section>
 
@@ -1732,7 +1743,7 @@ body.lg-open{overflow:hidden}
   addEventListener('hashchange',route);route();
   /* scroll reveal */
   (()=>{if(RM.matches||!('IntersectionObserver' in window))return;
-    const sel='.sec-head,.sv-head,.intro .wrap>*,.band,.pf-item,.tm,.steps4 li,.comm .wrap>*,.sz-ban,.sz-tabs,.fgrid>*';
+    const sel='.sec-head,.sv-head,.intro .wrap>*,.band,.pf-item,.tm,.tos-l li,.comm .wrap>*,.sz-ban,.sz-tabs,.fgrid>*';
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
     document.querySelectorAll(sel).forEach(el=>{const sib=el.parentElement?[...el.parentElement.children].filter(x=>x.matches(sel)):[];
       el.style.setProperty('--rd',Math.min(sib.indexOf(el),6)*70+'ms');el.classList.add('rv');io.observe(el)});
