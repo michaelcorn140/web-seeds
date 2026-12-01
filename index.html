@@ -1404,6 +1404,24 @@ details[open] .tos-pl::after{transform:none}
 @media (max-width:900px){.ga-head{grid-template-columns:1fr}.ga-feat{grid-template-columns:1fr}.ga-feat figcaption{padding-bottom:0}.ga-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.ga-soon{min-height:170px;padding:18px 10px}.ga-soon .ga-av{width:52px;height:52px}.ga-soon b{font-size:16px}.ga-soon small{font-size:12px}.ga-artist .ga-ct{display:none}.ga-tabs button{font-size:13px}.ga-zoom{opacity:1;transform:none;right:10px;bottom:10px;padding:6px 10px;font-size:10px}}
 @media (prefers-reduced-motion:reduce){.ga-soon::after,.ga-body .in{animation:none}}
+
+/* lightbox artist */
+.pf-lb{background:#fff;color:#111}
+.pf-lb img{background:#111}
+.pf-lb-cap{align-items:center;padding:16px 20px;flex-wrap:wrap}
+.pf-lb-cap>div:first-child{display:grid;gap:4px}
+.pf-lb-cap strong{font:800 22px var(--display);letter-spacing:-.02em;color:#111}
+.pf-lb-cap small{align-self:start}
+.pf-lb-a{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border:1.5px solid var(--line);border-radius:99px;animation:fadeup .5s .15s var(--ease) both}
+.pf-lb-a .lb-av{width:46px;height:46px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#f5f5f5;box-shadow:0 0 0 2px var(--red)}
+.pf-lb-a .lb-av img{width:100%;height:100%;max-height:none;object-fit:cover;background:none}
+.pf-lb-a .lb-av .frog{height:70%;--c:var(--red)}
+.pf-lb-a>span:last-child{display:grid;line-height:1.2}
+.pf-lb-a small{font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.pf-lb-a b{font:700 16px var(--display)}
+.pf-lb-a em{font-style:normal;font-size:12px;color:var(--muted)}
+.gi.soon .gc b{font-size:15px}
+@media (max-width:640px){.pf-lb-cap{padding:12px 14px}.pf-lb-a{width:100%;border-radius:12px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1470,9 +1488,8 @@ details[open] .tos-pl::after{transform:none}
 
 <section class="pf" id="karya" data-pg="karya">
   <div class="wrap">
-    <div class="ga-head"><div><span class="tag">Selected works · 2026</span><h2>Gallery.</h2></div><p>Every piece is made in-house by the Seeds team. Pick an artist to see their work.</p></div>
-    <div class="ga-tabs" id="pv-tabs" role="tablist" aria-label="Filter by artist"></div>
-    <div class="ga-body" id="gal" aria-live="polite"></div>
+    <div class="ga-head"><div><span class="tag">Selected works · 2026</span><h2>Gallery.</h2></div><p>Every piece is made in-house by the Seeds team. Click a work to meet the artist behind it.</p></div>
+    <div class="gal" id="gal"></div>
   </div>
 </section>
 
@@ -1686,7 +1703,7 @@ details[open] .tos-pl::after{transform:none}
     <small>© 2026 Seeds Studio · Made in <b>Yogyakarta</b></small>
   </div>
 </footer>
-  <dialog class="pf-lb" id="pf-lb" aria-labelledby="pf-lb-t"><button type="button" class="pf-lb-x" id="pf-lb-x" aria-label="Close">×</button><img id="pf-lb-img" alt=""><div class="pf-lb-cap"><strong id="pf-lb-t"></strong><small id="pf-lb-m"></small></div></dialog>
+  <dialog class="pf-lb" id="pf-lb" aria-labelledby="pf-lb-t"><button type="button" class="pf-lb-x" id="pf-lb-x" aria-label="Close">×</button><img id="pf-lb-img" alt=""><div class="pf-lb-cap"><div><strong id="pf-lb-t"></strong><small id="pf-lb-m"></small></div><div class="pf-lb-a" id="pf-lb-a"></div></div></dialog>
 
 <script src="js/supabase-config.js"></script>
 <script src="js/sb.js"></script>
@@ -1737,36 +1754,26 @@ details[open] .tos-pl::after{transform:none}
   })();
   /* ---------- portofolio ---------- */
   (()=>{/* gallery */
-    const A=[
-      {k:'defran',n:'Defran',r:'Anime Illustration & Background',pic:'defran.jpg'},
-      {k:'nel',n:'Nel',r:'Anime Illustration',pic:'nel.jpg'},
-      {k:'imoo',n:'Imoo',r:'VTuber & Illustration'},
-      {k:'zuno',n:'Zuno',r:'Live2D Rigging & Animation'},
-      {k:'michael',n:'Michael',r:'Art Direction & Design'}];
-    const W=[{t:'Midnight Ramen',a:'defran',m:'Illustration + Background',y:2026,img:'featured.jpg'}];
-    const tabs=document.getElementById('pv-tabs'),gal=document.getElementById('gal'),lb=document.getElementById('pf-lb');
+    const A={
+      defran:{n:'Defran',r:'Anime Illustration & Background Artist',pic:'defran.jpg'},
+      nel:{n:'Nel',r:'Anime Illustration Artist',pic:'nel.jpg'},
+      imoo:{n:'Imoo',r:'VTuber & Illustration Artist'},
+      zuno:{n:'Zuno',r:'Rigger & Animator'},
+      michael:{n:'Michael',r:'Founder & Art Director'}};
+    const W=[
+      {t:'Midnight Ramen',a:'defran',m:'Illustration + Background',y:2026,img:'featured.jpg'},
+      {soon:1,ar:'4/5'},{soon:1,ar:'16/10'},{soon:1,ar:'16/10'},{soon:1,ar:'4/5'},{soon:1,ar:'16/9'}];
+    const gal=document.getElementById('gal'),lb=document.getElementById('pf-lb');
     if(!gal)return;
-    const by=k=>A.find(x=>x.k===k),cnt=k=>W.filter(w=>k==='all'||w.a===k).length;
-    const av=a=>a.pic?`<img src="${a.pic}" alt="" loading="lazy">`:`<i class="frog" aria-hidden="true"></i>`;
-    tabs.innerHTML=[`<button type="button" role="tab" data-f="all" aria-selected="true"><span class="ga-all">✦</span>All<sup>${cnt('all')}</sup></button>`]
-      .concat(A.map(a=>`<button type="button" role="tab" data-f="${a.k}" aria-selected="false"><span class="ga-av">${av(a)}</span>${a.n}<sup>${cnt(a.k)||'soon'}</sup></button>`)).join('');
-    const work=(w,i)=>{const a=by(w.a);return `<figure class="ga-feat gi">
-        <button type="button" class="ga-img" data-i="${i}" aria-label="View ${w.t} full size"><img src="${w.img}" alt="${w.t} by ${a.n}"><span class="ga-zoom" aria-hidden="true">View full ↗</span></button>
-        <figcaption><span class="ga-no">No. ${String(i+1).padStart(2,'0')}</span><b>${w.t}</b><span class="ga-by"><span class="ga-av">${av(a)}</span>by ${a.n}</span><small>${w.m} · ${w.y}</small></figcaption></figure>`};
-    const soon=(a,big)=>`<div class="ga-soon${big?' big':''}"><span class="ga-av">${av(a)}</span><b>${a.n}</b><small>${a.r}</small><span class="ga-pill">Coming soon</span></div>`;
-    const show=f=>{
-      if(f==='all'){gal.innerHTML=W.map(work).join('')+`<div class="ga-sub"><span>More from the team</span><i></i></div><div class="ga-grid">${A.filter(a=>!cnt(a.k)).map(a=>soon(a)).join('')}</div>`}
-      else{const a=by(f),mine=W.map((w,i)=>[w,i]).filter(([w])=>w.a===f);
-        gal.innerHTML=`<div class="ga-artist"><span class="ga-av">${av(a)}</span><div><b>${a.n}</b><small>${a.r}</small></div><span class="ga-ct">${mine.length?mine.length+(mine.length>1?' works':' work'):'Works coming soon'}</span></div>`
-          +(mine.length?mine.map(([w,i])=>work(w,i)).join('')+`<div class="ga-grid one">${soon({...a,n:'More soon',r:'New pieces from '+a.n+' are on the way.'})}</div>`:soon(a,1))}
-      gal.querySelectorAll('.ga-feat,.ga-soon,.ga-artist').forEach((e,k)=>{e.style.animationDelay=k*70+'ms';e.classList.add('in')})};
-    tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;
-      tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));show(b.dataset.f)};
-    gal.onclick=e=>{const g=e.target.closest('.ga-img');if(!g)return;const w=W[+g.dataset.i];
-      document.getElementById('pf-lb-img').src=w.img;document.getElementById('pf-lb-img').alt=w.t;
-      document.getElementById('pf-lb-t').textContent=w.t;document.getElementById('pf-lb-m').textContent='by '+by(w.a).n+' · '+w.m+' · '+w.y;lb.showModal()};
+    const av=a=>a.pic?`<img src="${a.pic}" alt="">`:`<i class="frog" aria-hidden="true"></i>`;
+    gal.innerHTML=W.map((w,i)=>w.soon
+      ?`<div class="gi soon" style="aspect-ratio:${w.ar}"><i class="frog" aria-hidden="true"></i><span class="gc"><b>Coming soon</b><small>New work on the way</small></span></div>`
+      :`<button type="button" class="gi" data-i="${i}"><img src="${w.img}" alt="${w.t}" loading="lazy"><span class="gc"><b>${w.t}</b><small>by ${A[w.a].n}</small></span></button>`).join('');
+    gal.onclick=e=>{const g=e.target.closest('button.gi');if(!g)return;const w=W[+g.dataset.i],a=A[w.a];
+      document.getElementById('pf-lb-img').src=w.img;document.getElementById('pf-lb-img').alt=w.t+' by '+a.n;
+      document.getElementById('pf-lb-t').textContent=w.t;document.getElementById('pf-lb-m').textContent=w.m+' · '+w.y;
+      document.getElementById('pf-lb-a').innerHTML=`<span class="lb-av">${av(a)}</span><span><small>Artist</small><b>${a.n}</b><em>${a.r}</em></span>`;lb.showModal()};
     document.getElementById('pf-lb-x').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
-    show('all');
   })();
   /* ---------- router ---------- */
   const home=document.getElementById('home'),gacha=document.getElementById('gacha');
