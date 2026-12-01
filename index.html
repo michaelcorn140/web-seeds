@@ -1439,6 +1439,11 @@ details[open] .tos-pl::after{transform:none}
 .result strong{color:color-mix(in srgb,var(--rc) 85%,#000)}
 .result[style*="c-gray"] strong{color:#6f706e}
 .result p{color:var(--muted)}
+
+.gal{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,16px);align-items:center}
+.gal .gi{margin:0}
+@media (max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.gal{grid-template-columns:1fr}.gi.soon{aspect-ratio:16/7!important}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1779,7 +1784,8 @@ details[open] .tos-pl::after{transform:none}
       michael:{n:'Michael',r:'Founder & Art Director'}};
     const W=[
       {t:'Midnight Ramen',a:'defran',m:'Illustration + Background',y:2026,img:'featured.jpg'},
-      {soon:1,ar:'4/5'},{soon:1,ar:'16/10'},{soon:1,ar:'16/10'},{soon:1,ar:'4/5'},{soon:1,ar:'16/9'}];
+      {t:'Red Blade',a:'nel',m:'Anime Illustration',y:2026,img:'nel-blade.jpg'},
+      {soon:1,ar:'16/9'},{soon:1,ar:'16/9'},{soon:1,ar:'16/9'},{soon:1,ar:'16/9'}];
     const gal=document.getElementById('gal'),lb=document.getElementById('pf-lb');
     if(!gal)return;
     const av=a=>a.pic?`<img src="${a.pic}" alt="">`:`<i class="frog" aria-hidden="true"></i>`;
