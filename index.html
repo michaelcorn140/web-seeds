@@ -1350,6 +1350,60 @@ body.lg-open{overflow:hidden}
 details[open] .tos-pl::after{transform:none}
 .tos-l p{margin:0;padding:0 22px 20px 82px;color:var(--muted);line-height:1.6;font-size:15px}
 @media (max-width:600px){.tos-l summary{grid-template-columns:26px minmax(0,1fr) 16px;gap:10px;padding:14px}.tos-l p{padding:0 14px 16px 50px;font-size:14px}}
+
+/* Gallery by artist */
+.ga-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);align-items:end;gap:20px 40px;margin-bottom:clamp(22px,3vw,36px)}
+.ga-head h2{font-size:clamp(44px,6vw,84px);line-height:.95;letter-spacing:-.04em;margin:10px 0 0}
+.ga-head p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.ga-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 clamp(18px,2.4vw,28px);padding:2px}
+.ga-tabs::-webkit-scrollbar{display:none}
+.ga-tabs button{flex:none;display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border:1.5px solid var(--ink-3);border-radius:99px;background:var(--card,#fff);font:600 14px var(--display);color:var(--paper);cursor:pointer;transition:border-color .25s,background .25s,color .25s}
+.ga-tabs button sup{font:600 9px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--red);transition:color .25s}
+.ga-tabs button:hover{border-color:var(--red)}
+.ga-tabs button[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.ga-tabs button[aria-selected="true"] sup{color:rgba(255,255,255,.85)}
+.ga-all{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ink-2);color:var(--red);font-size:13px}
+.ga-tabs button[aria-selected="true"] .ga-all{background:#fff}
+.ga-av{flex:none;width:28px;height:28px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--ink-2)}
+.ga-av img{width:100%;height:100%;object-fit:cover}
+.ga-av .frog{height:68%;--c:var(--red)}
+.ga-feat.gi{background:none;color:var(--paper);cursor:auto;border-radius:0;overflow:visible;text-align:left}
+.ga-feat{margin:0;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:clamp(16px,2vw,28px);align-items:end}
+.ga-img{position:relative;display:block;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--ink-2);cursor:zoom-in}
+.ga-img img{display:block;width:100%;height:auto;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.ga-img:hover img{transform:scale(1.03)}
+.ga-zoom{position:absolute;right:14px;bottom:14px;padding:8px 14px;border-radius:99px;background:#fff;color:#111;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .4s cubic-bezier(.16,1,.3,1)}
+.ga-img:hover .ga-zoom,.ga-img:focus-visible .ga-zoom{opacity:1;transform:none}
+.ga-feat figcaption{display:grid;gap:10px;padding-bottom:6px;border-left:2px solid var(--red);padding-left:18px}
+.ga-no{font:600 11px var(--mono);letter-spacing:.12em;color:var(--red);text-transform:uppercase}
+.ga-feat figcaption b{font:800 clamp(26px,2.6vw,36px)/1 var(--display);letter-spacing:-.03em}
+.ga-by{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.ga-feat figcaption small{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ga-sub{display:flex;align-items:center;gap:14px;margin:clamp(30px,4vw,52px) 0 16px;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ga-sub i{flex:1;height:1px;background:var(--ink-3)}
+.ga-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,16px)}
+.ga-grid.one{grid-template-columns:minmax(0,1fr);margin-top:clamp(14px,2vw,22px)}
+.ga-soon{position:relative;overflow:hidden;display:grid;justify-items:center;align-content:center;gap:6px;text-align:center;padding:clamp(22px,3vw,34px) 16px;min-height:220px;border:1.5px dashed var(--ink-3);border-radius:14px;background:var(--ink-2);transition:border-color .3s}
+.ga-soon:hover{border-color:var(--red)}
+.ga-soon::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.7) 50%,transparent 60%);transform:translateX(-100%);animation:gaSh 3.6s ease-in-out infinite}
+.ga-soon .ga-av{width:64px;height:64px;margin-bottom:6px;background:#fff;box-shadow:0 0 0 2px var(--red)}
+.ga-soon b{font:700 18px var(--display)}
+.ga-soon small{color:var(--muted);font-size:13px}
+.ga-pill{margin-top:8px;padding:5px 12px;border-radius:99px;background:var(--red);color:#fff;font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.ga-soon.big{min-height:min(52vh,440px)}
+.ga-soon.big .ga-av{width:96px;height:96px}
+.ga-soon.big b{font-size:clamp(24px,2.4vw,32px)}
+.ga-grid.one .ga-soon{min-height:150px}
+.ga-artist{display:flex;align-items:center;gap:14px;margin-bottom:clamp(16px,2vw,24px);padding-bottom:16px;border-bottom:1px solid var(--ink-3)}
+.ga-artist .ga-av{width:52px;height:52px}
+.ga-artist b{display:block;font:800 22px var(--display);letter-spacing:-.02em}
+.ga-artist small{color:var(--muted);font-size:13px}
+.ga-ct{margin-left:auto;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.ga-body .in{animation:giIn .55s cubic-bezier(.16,1,.3,1) both}
+@keyframes gaSh{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@media (max-width:900px){.ga-head{grid-template-columns:1fr}.ga-feat{grid-template-columns:1fr}.ga-feat figcaption{padding-bottom:0}.ga-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.ga-soon{min-height:170px;padding:18px 10px}.ga-soon .ga-av{width:52px;height:52px}.ga-soon b{font-size:16px}.ga-soon small{font-size:12px}.ga-artist .ga-ct{display:none}.ga-tabs button{font-size:13px}.ga-zoom{opacity:1;transform:none;right:10px;bottom:10px;padding:6px 10px;font-size:10px}}
+@media (prefers-reduced-motion:reduce){.ga-soon::after,.ga-body .in{animation:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1416,14 +1470,9 @@ details[open] .tos-pl::after{transform:none}
 
 <section class="pf" id="karya" data-pg="karya">
   <div class="wrap">
-    <div class="sec-head">
-      <div><h2>Gallery</h2><p>Selected works from the Seeds team, 2026.</p></div>
-          </div>
-    <div class="gl-wrap">
-      <div class="pv-tabs" id="pv-tabs" role="tablist" aria-label="Filter by category"></div>
-      <div class="gal" id="gal"></div>
-    </div>
-
+    <div class="ga-head"><div><span class="tag">Selected works · 2026</span><h2>Gallery.</h2></div><p>Every piece is made in-house by the Seeds team. Pick an artist to see their work.</p></div>
+    <div class="ga-tabs" id="pv-tabs" role="tablist" aria-label="Filter by artist"></div>
+    <div class="ga-body" id="gal" aria-live="polite"></div>
   </div>
 </section>
 
@@ -1688,27 +1737,36 @@ details[open] .tos-pl::after{transform:none}
   })();
   /* ---------- portofolio ---------- */
   (()=>{/* gallery */
-    const W=[
-      {t:'Midnight Ramen',c:['illust','bg'],m:'Illustration + Background',img:'featured.jpg'},
-      {t:'Ramen Girl',c:['illust'],m:'Anime Illustration · detail',img:'girl.jpg'},
-      {t:'Night Street',c:['bg'],m:'Background',img:'street.jpg'},
-      {t:'The Seed',c:['illust'],m:'Anime Illustration',img:'hand.jpg'},
-      {t:'Live2D Model',c:['l2d'],m:'Live2D',soon:1},
-      {t:'Stinger',c:['stg'],m:'Stinger',soon:1}];
-    const F=[['all','All'],['illust','Illustration'],['bg','Background'],['l2d','Live2D'],['stg','Stinger']];
+    const A=[
+      {k:'defran',n:'Defran',r:'Anime Illustration & Background',pic:'defran.jpg'},
+      {k:'nel',n:'Nel',r:'Anime Illustration',pic:'nel.jpg'},
+      {k:'imoo',n:'Imoo',r:'VTuber & Illustration'},
+      {k:'zuno',n:'Zuno',r:'Live2D Rigging & Animation'},
+      {k:'michael',n:'Michael',r:'Art Direction & Design'}];
+    const W=[{t:'Midnight Ramen',a:'defran',m:'Illustration + Background',y:2026,img:'featured.jpg'}];
     const tabs=document.getElementById('pv-tabs'),gal=document.getElementById('gal'),lb=document.getElementById('pf-lb');
     if(!gal)return;
-    tabs.innerHTML=F.map(([k,n])=>`<button type="button" role="tab" data-f="${k}" aria-selected="${k==='all'}">${n}<sup>${W.filter(w=>k==='all'||w.c.includes(k)).length}</sup></button>`).join('');
-    gal.innerHTML=W.map((w,i)=>w.soon
-      ?`<div class="gi soon" data-i="${i}"><i class="frog" aria-hidden="true"></i><span class="gc"><b>${w.t}</b><small>Coming soon</small></span></div>`
-      :`<button type="button" class="gi" data-i="${i}"><img src="${w.img}" alt="${w.t}" loading="lazy"><span class="gc"><b>${w.t}</b><small>${w.m}</small></span></button>`).join('');
-    tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;
-      tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
-      gal.querySelectorAll('.gi').forEach(g=>{const on=f==='all'||W[+g.dataset.i].c.includes(f);g.hidden=!on;if(on){g.classList.remove('in');void g.offsetWidth;g.classList.add('in')}})};
-    gal.onclick=e=>{const g=e.target.closest('button.gi');if(!g)return;const w=W[+g.dataset.i];
+    const by=k=>A.find(x=>x.k===k),cnt=k=>W.filter(w=>k==='all'||w.a===k).length;
+    const av=a=>a.pic?`<img src="${a.pic}" alt="" loading="lazy">`:`<i class="frog" aria-hidden="true"></i>`;
+    tabs.innerHTML=[`<button type="button" role="tab" data-f="all" aria-selected="true"><span class="ga-all">✦</span>All<sup>${cnt('all')}</sup></button>`]
+      .concat(A.map(a=>`<button type="button" role="tab" data-f="${a.k}" aria-selected="false"><span class="ga-av">${av(a)}</span>${a.n}<sup>${cnt(a.k)||'soon'}</sup></button>`)).join('');
+    const work=(w,i)=>{const a=by(w.a);return `<figure class="ga-feat gi">
+        <button type="button" class="ga-img" data-i="${i}" aria-label="View ${w.t} full size"><img src="${w.img}" alt="${w.t} by ${a.n}"><span class="ga-zoom" aria-hidden="true">View full ↗</span></button>
+        <figcaption><span class="ga-no">No. ${String(i+1).padStart(2,'0')}</span><b>${w.t}</b><span class="ga-by"><span class="ga-av">${av(a)}</span>by ${a.n}</span><small>${w.m} · ${w.y}</small></figcaption></figure>`};
+    const soon=(a,big)=>`<div class="ga-soon${big?' big':''}"><span class="ga-av">${av(a)}</span><b>${a.n}</b><small>${a.r}</small><span class="ga-pill">Coming soon</span></div>`;
+    const show=f=>{
+      if(f==='all'){gal.innerHTML=W.map(work).join('')+`<div class="ga-sub"><span>More from the team</span><i></i></div><div class="ga-grid">${A.filter(a=>!cnt(a.k)).map(a=>soon(a)).join('')}</div>`}
+      else{const a=by(f),mine=W.map((w,i)=>[w,i]).filter(([w])=>w.a===f);
+        gal.innerHTML=`<div class="ga-artist"><span class="ga-av">${av(a)}</span><div><b>${a.n}</b><small>${a.r}</small></div><span class="ga-ct">${mine.length?mine.length+(mine.length>1?' works':' work'):'Works coming soon'}</span></div>`
+          +(mine.length?mine.map(([w,i])=>work(w,i)).join('')+`<div class="ga-grid one">${soon({...a,n:'More soon',r:'New pieces from '+a.n+' are on the way.'})}</div>`:soon(a,1))}
+      gal.querySelectorAll('.ga-feat,.ga-soon,.ga-artist').forEach((e,k)=>{e.style.animationDelay=k*70+'ms';e.classList.add('in')})};
+    tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+      tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));show(b.dataset.f)};
+    gal.onclick=e=>{const g=e.target.closest('.ga-img');if(!g)return;const w=W[+g.dataset.i];
       document.getElementById('pf-lb-img').src=w.img;document.getElementById('pf-lb-img').alt=w.t;
-      document.getElementById('pf-lb-t').textContent=w.t;document.getElementById('pf-lb-m').textContent=w.m+' · 2026';lb.showModal()};
+      document.getElementById('pf-lb-t').textContent=w.t;document.getElementById('pf-lb-m').textContent='by '+by(w.a).n+' · '+w.m+' · '+w.y;lb.showModal()};
     document.getElementById('pf-lb-x').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+    show('all');
   })();
   /* ---------- router ---------- */
   const home=document.getElementById('home'),gacha=document.getElementById('gacha');
