@@ -1532,6 +1532,15 @@ html.thm-vt::view-transition-new(root){z-index:2}
 body.menu-open .bgm,body.lg-open .bgm{opacity:0;pointer-events:none}
 @media (max-width:600px){.bgm{padding:4px;gap:0;background:var(--ink);left:auto;right:12px;bottom:12px}.bgm-eq{width:34px;height:34px;padding:10px 0}.bgm .bgm-tx,.bgm.on .bgm-tx{display:none}.bgm-st{display:none}}
 @media (prefers-reduced-motion:reduce){.bgm.on .bgm-eq i{animation:none;height:10px}}
+
+/* hero slideshow: 8s loading bar, then crossfade */
+.band.top img[data-slide]{opacity:0;transition:opacity 1.1s ease}
+.band.top img[data-slide].on{opacity:1}
+.band.top img.hs{animation:none}
+.band.top .lbar i{animation:none;transform:scaleX(0)}
+.band.top .lbar i.run{animation:lbarRun 8s linear both}
+@keyframes lbarRun{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.band.top .lbar i,.band.top .lbar i.run{animation:none;transform:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1569,7 +1578,7 @@ body.menu-open .bgm,body.lg-open .bgm{opacity:0;pointer-events:none}
 
 
 
-<div class="band top" data-pg="home" id="top"><img class="par" src="hero2.webp" alt="Manga-style illustration of a pink-haired swordswoman in a red kimono raising a katana, with grayscale close-ups behind her" style="object-position:60% 12%"><span class="cap">Seeds Studio · Jogja</span><span class="lbar" aria-hidden="true"><i></i></span></div>
+<div class="band top" data-pg="home" id="top"><img class="par" src="hero2.webp" alt="Manga-style illustration of a pink-haired swordswoman in a red kimono raising a katana, with grayscale close-ups behind her" style="object-position:60% 12%" data-slide="0"><img class="hs" src="hero-ramen.webp" alt="Midnight Ramen by Defran: a girl eating ramen at a night street food stall with a cat at her table" data-slide="1" loading="lazy"><span class="cap">Seeds Studio · Jogja</span><span class="lbar" aria-hidden="true"><i></i></span></div>
 
 <section class="intro" id="tentang" data-pg="home">
   <i class="batik l" aria-hidden="true"></i><i class="batik r" aria-hidden="true"></i>
@@ -2479,3 +2488,9 @@ body.menu-open .bgm,body.lg-open .bgm{opacity:0;pointer-events:none}
   if(pref==='on'){const go=e=>{if(e.target.closest&&e.target.closest('#bgm'))return;removeEventListener('pointerdown',go,true);removeEventListener('keydown',go,true);if(!on)play()};addEventListener('pointerdown',go,true);addEventListener('keydown',go,true)}
   document.addEventListener('visibilitychange',()=>{if(!on)return;if(document.hidden)a.pause();else a.play().catch(()=>{})});
   ui()})();</script>
+<script>(()=>{const band=document.getElementById('top');if(!band)return;const sl=[...band.querySelectorAll('img[data-slide]')],bar=band.querySelector('.lbar i');if(sl.length<2||!bar)return;
+  let k=0;const show=n=>{k=n;sl.forEach((im,i)=>im.classList.toggle('on',i===n));bar.classList.remove('run');void bar.offsetWidth;bar.classList.add('run')};
+  sl[0].classList.add('on');bar.classList.add('run');
+  const next=()=>show((k+1)%sl.length);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(next,8000)}else{bar.addEventListener('animationend',e=>{if(e.animationName==='lbarRun')next()})}
+  document.addEventListener('visibilitychange',()=>{bar.style.animationPlayState=document.hidden?'paused':''})})();</script>
