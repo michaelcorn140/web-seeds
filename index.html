@@ -1510,6 +1510,28 @@ html.thm-vt::view-transition-new(root){z-index:2}
 @keyframes thmSpin{from{rotate:-180deg}to{rotate:0deg}}
 @keyframes thmPop{40%{transform:scale(.85)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.thm.spin,.thm.spin svg{animation:none}}
+
+/* background music toggle */
+.bgm{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border:1.5px solid var(--ink-3);border-radius:99px;background:color-mix(in srgb,var(--ink) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--paper);cursor:pointer;box-shadow:var(--shadow);font:inherit;transition:border-color .3s,transform .4s cubic-bezier(.16,1,.3,1)}
+.bgm:hover{border-color:var(--red);transform:translateY(-2px)}
+.bgm-eq{width:32px;height:32px;border-radius:50%;background:var(--ink-2);display:flex;align-items:flex-end;justify-content:center;gap:2.5px;padding:9px 0;transition:background .3s}
+.bgm-eq i{width:3px;height:4px;border-radius:2px;background:var(--muted);transition:background .3s,height .3s}
+.bgm.on .bgm-eq{background:var(--red)}
+.bgm.on .bgm-eq i{background:#fff;animation:eq 1s ease-in-out infinite}
+.bgm.on .bgm-eq i:nth-child(2){animation-delay:-.35s;animation-duration:.8s}
+.bgm.on .bgm-eq i:nth-child(3){animation-delay:-.6s;animation-duration:1.15s}
+.bgm.on .bgm-eq i:nth-child(4){animation-delay:-.15s;animation-duration:.9s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+.bgm-tx{display:grid;line-height:1.1;text-align:left;max-width:0;overflow:hidden;opacity:0;transition:max-width .5s cubic-bezier(.16,1,.3,1),opacity .3s}
+.bgm-tx small{font:600 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.bgm-tx b{font:700 13px var(--display);white-space:nowrap}
+.bgm.on .bgm-tx,.bgm:hover .bgm-tx{max-width:130px;opacity:1}
+.bgm:not(.on) .bgm-tx small{color:var(--muted)}
+.bgm-st{font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.bgm.on .bgm-st{color:var(--red)}
+body.menu-open .bgm,body.lg-open .bgm{opacity:0;pointer-events:none}
+@media (max-width:600px){.bgm{padding:4px;gap:0;background:var(--ink);left:auto;right:12px;bottom:12px}.bgm-eq{width:34px;height:34px;padding:10px 0}.bgm .bgm-tx,.bgm.on .bgm-tx{display:none}.bgm-st{display:none}}
+@media (prefers-reduced-motion:reduce){.bgm.on .bgm-eq i{animation:none;height:10px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2443,3 +2465,17 @@ html.thm-vt::view-transition-new(root){z-index:2}
     t.ready.then(()=>{r.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:750,easing:'cubic-bezier(.7,0,.2,1)',pseudoElement:'::view-transition-new(root)'});
       r.animate({filter:['none','blur(2px) brightness(.9)'],transform:['scale(1)','scale(.985)']},{duration:750,easing:'cubic-bezier(.7,0,.2,1)',pseudoElement:'::view-transition-old(root)'})}).catch(()=>{});
     t.finished.finally(()=>r.classList.remove('thm-vt'))}})();</script>
+<button type="button" class="bgm" id="bgm" aria-pressed="false" aria-label="Play background music"><span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="bgm-tx"><small>Now playing</small><b>Lofi Gamelan</b></span><span class="bgm-st" id="bgm-st">Off</span></button>
+<audio id="bgm-a" src="lofi-gamelan.mp3" loop preload="none"></audio>
+<script>(()=>{const b=document.getElementById('bgm'),a=document.getElementById('bgm-a'),st=document.getElementById('bgm-st');if(!b||!a)return;
+  const V=.45;let fadeT=0,on=false;
+  const save=v=>{try{localStorage.setItem('seeds-bgm',v?'on':'off')}catch(e){}};
+  const ui=()=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Mute background music':'Play background music');st.textContent=on?'On':'Off'};
+  const fade=(to,ms,done)=>{clearInterval(fadeT);const from=a.volume,t0=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=from+(to-from)*k;if(k>=1){clearInterval(fadeT);done&&done()}},30)};
+  const play=()=>{a.volume=0;return a.play().then(()=>{on=true;ui();fade(V,1200)}).catch(()=>{on=false;ui()})};
+  const stop=()=>{on=false;ui();fade(0,500,()=>a.pause())};
+  b.onclick=()=>{if(on){stop();save(false)}else{play();save(true)}};
+  let pref='off';try{pref=localStorage.getItem('seeds-bgm')||'off'}catch(e){}
+  if(pref==='on'){const go=e=>{if(e.target.closest&&e.target.closest('#bgm'))return;removeEventListener('pointerdown',go,true);removeEventListener('keydown',go,true);if(!on)play()};addEventListener('pointerdown',go,true);addEventListener('keydown',go,true)}
+  document.addEventListener('visibilitychange',()=>{if(!on)return;if(document.hidden)a.pause();else a.play().catch(()=>{})});
+  ui()})();</script>
