@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem('seeds-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <title>Seeds Studio · Anime &amp; VTuber Art Studio, Yogyakarta</title>
 <meta name="description" content="Seeds Studio: Live2D models, anime illustration, backgrounds and stingers from Yogyakarta, Indonesia.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;600&family=Noto+Serif+JP:wght@900&family=Noto+Sans+Javanese:wght@500;700&display=swap">
@@ -1472,6 +1473,35 @@ details[open] .tos-pl::after{transform:none}
 #home>[data-pg]:not([data-pg="home"])::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><g fill='none' stroke='%23f00000' stroke-width='1.1' opacity='.1'><ellipse cx='100.0' cy='85.0' rx='8' ry='14' transform='rotate(45 100.0 100.0)'/><ellipse cx='100.0' cy='85.0' rx='8' ry='14' transform='rotate(135 100.0 100.0)'/><ellipse cx='100.0' cy='85.0' rx='8' ry='14' transform='rotate(225 100.0 100.0)'/><ellipse cx='100.0' cy='85.0' rx='8' ry='14' transform='rotate(315 100.0 100.0)'/><circle cx='100.0' cy='100.0' r='2'/><ellipse cx='0' cy='-8.25' rx='4.4' ry='7.700000000000001' transform='rotate(45 0 0)'/><ellipse cx='0' cy='-8.25' rx='4.4' ry='7.700000000000001' transform='rotate(135 0 0)'/><ellipse cx='0' cy='-8.25' rx='4.4' ry='7.700000000000001' transform='rotate(225 0 0)'/><ellipse cx='0' cy='-8.25' rx='4.4' ry='7.700000000000001' transform='rotate(315 0 0)'/><circle cx='0' cy='0' r='1.1'/><ellipse cx='0' cy='191.75' rx='4.4' ry='7.700000000000001' transform='rotate(45 0 200)'/><ellipse cx='0' cy='191.75' rx='4.4' ry='7.700000000000001' transform='rotate(135 0 200)'/><ellipse cx='0' cy='191.75' rx='4.4' ry='7.700000000000001' transform='rotate(225 0 200)'/><ellipse cx='0' cy='191.75' rx='4.4' ry='7.700000000000001' transform='rotate(315 0 200)'/><circle cx='0' cy='200' r='1.1'/><ellipse cx='200' cy='-8.25' rx='4.4' ry='7.700000000000001' transform='rotate(45 200 0)'/><ellipse cx='200' cy='-8.25' rx='4.4' ry='7.700000000000001' transform='rotate(135 200 0)'/><ellipse cx='200' cy='-8.25' rx='4.4' ry='7.700000000000001' transform='rotate(225 200 0)'/><ellipse cx='200' cy='-8.25' rx='4.4' ry='7.700000000000001' transform='rotate(315 200 0)'/><circle cx='200' cy='0' r='1.1'/><ellipse cx='200' cy='191.75' rx='4.4' ry='7.700000000000001' transform='rotate(45 200 200)'/><ellipse cx='200' cy='191.75' rx='4.4' ry='7.700000000000001' transform='rotate(135 200 200)'/><ellipse cx='200' cy='191.75' rx='4.4' ry='7.700000000000001' transform='rotate(225 200 200)'/><ellipse cx='200' cy='191.75' rx='4.4' ry='7.700000000000001' transform='rotate(315 200 200)'/><circle cx='200' cy='200' r='1.1'/></g></svg>") center top/200px 200px;-webkit-mask-image:linear-gradient(90deg,#000,rgba(0,0,0,.18) 32%,rgba(0,0,0,.18) 68%,#000);mask-image:linear-gradient(90deg,#000,rgba(0,0,0,.18) 32%,rgba(0,0,0,.18) 68%,#000)}
 @media (max-width:640px){#home>[data-pg]:not([data-pg="home"])::before{background-size:150px 150px;-webkit-mask-image:linear-gradient(90deg,#000,rgba(0,0,0,.3) 25%,rgba(0,0,0,.3) 75%,#000);mask-image:linear-gradient(90deg,#000,rgba(0,0,0,.3) 25%,rgba(0,0,0,.3) 75%,#000)}}
 .sl-row,.tos-l details{background:#fff}
+
+/* theme toggle */
+.thm{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ink-3);background:transparent;color:var(--paper);display:grid;place-items:center;cursor:pointer;margin-right:8px;flex:none;transition:border-color .25s,color .25s,transform .4s cubic-bezier(.16,1,.3,1)}
+.thm:hover{border-color:var(--red);color:var(--red);transform:rotate(-20deg)}
+.thm svg{width:18px;height:18px;grid-area:1/1;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s,transform .4s cubic-bezier(.16,1,.3,1)}
+.thm .i-moon{fill:currentColor;stroke:none}
+.thm .i-sun{opacity:0;transform:rotate(-90deg) scale(.6)}
+[data-theme="dark"] .thm .i-moon{opacity:0;transform:rotate(90deg) scale(.6)}
+[data-theme="dark"] .thm .i-sun{opacity:1;transform:none}
+.navr{display:flex;align-items:center}
+.thm-anim,.thm-anim *{transition:background-color .4s,color .4s,border-color .4s!important}
+/* dark theme */
+html[data-theme="dark"]{--ink:#111111;--ink-2:#1a1a1a;--ink-3:#2b2b2b;--paper:#efedeb;--gray:#cfcccb;--muted:#9b9796;--card:#191919;--line:#2a2a2a;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -12px rgba(0,0,0,.6);color-scheme:dark}
+[data-theme="dark"] nav.topbar{background:rgba(17,17,17,.9);border-bottom-color:var(--ink-3)}
+[data-theme="dark"] .sl-row,[data-theme="dark"] .tos-l details,[data-theme="dark"] .result,[data-theme="dark"] .ga-tabs button{background:var(--card)}
+[data-theme="dark"] .ga-tabs button[aria-selected="true"]{background:var(--red)}
+[data-theme="dark"] .pf-lb{background:#161616;color:var(--paper)}
+[data-theme="dark"] .pf-lb-cap strong{color:var(--paper)}
+[data-theme="dark"] .pf-lb-a{border-color:var(--line)}
+[data-theme="dark"] .pf-lb-a .lb-av,[data-theme="dark"] .ga-soon .ga-av{background:#222}
+[data-theme="dark"] .band.top .lbar{background:#222}
+[data-theme="dark"] #home>[data-pg]:not([data-pg="home"])::before{opacity:.7}
+
+[data-theme="dark"] .tabs button[aria-selected="true"]{color:var(--ink)}
+@media (max-width:600px){.thm{width:34px;height:34px;margin-right:6px}.thm svg{width:16px;height:16px}}
+
+[data-theme="dark"] .band.top{aspect-ratio:2400/1164}
+[data-theme="dark"] .band.top,[data-theme="dark"] .band.top.top{aspect-ratio:2400/1164!important;height:auto!important}
+[data-theme="dark"] .band.top img{object-fit:cover!important;object-position:center bottom!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1485,6 +1515,7 @@ details[open] .tos-pl::after{transform:none}
     <a class="navlogo" href="#top" aria-label="Seeds Studio home"><i class="frog" aria-hidden="true"></i><span>Seeds<br>Studio.</span></a>
     <div class="navlinks" id="tbMenu"><a href="#layanan">Services</a><a href="#karya">Gallery</a><a href="#tim">Team</a><a href="#pesan">Terms of Service</a><a href="#gacha" class="gl">Gacha ✦</a><div class="mn-foot"><a href="https://x.com" target="_blank" rel="noopener">X</a><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a><a href="https://vgen.co" target="_blank" rel="noopener">VGen</a><small>Seeds Studio © 2026<br>Made in Yogyakarta, Indonesia</small></div></div>
     <div class="navr">
+      <button type="button" class="thm" id="thm" aria-label="Switch to dark mode" title="Dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
       <div class="umenu" id="umenu">
         <a class="btn red" href="#masuk" id="navlogin">Sign in</a>
         <button type="button" class="ubtn" id="ubtn" aria-haspopup="true" aria-expanded="false" aria-controls="udrop" hidden><span class="uav"><i class="av" id="uav"></i></span><span class="unick" id="unick">Account</span><span aria-hidden="true">▾</span></button>
@@ -2393,3 +2424,6 @@ details[open] .tos-pl::after{transform:none}
   addEventListener('scroll',par,{passive:true});par();
 })();
 </script>
+<script>(()=>{const b=document.getElementById('thm');if(!b)return;const r=document.documentElement;
+  const sync=()=>{const d=r.dataset.theme==='dark';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');b.title=d?'Light mode':'Dark mode'};sync();
+  b.onclick=()=>{const d=r.dataset.theme!=='dark';r.classList.add('thm-anim');if(d)r.dataset.theme='dark';else delete r.dataset.theme;try{localStorage.setItem('seeds-theme',d?'dark':'light')}catch(e){}sync();setTimeout(()=>r.classList.remove('thm-anim'),450)}})();</script>
