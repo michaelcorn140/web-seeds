@@ -1502,6 +1502,17 @@ html[data-theme="dark"]{--ink:#111111;--ink-2:#1a1a1a;--ink-3:#2b2b2b;--paper:#e
 [data-theme="dark"] .band.top{aspect-ratio:2400/1164}
 [data-theme="dark"] .band.top,[data-theme="dark"] .band.top.top{aspect-ratio:2400/1164!important;height:auto!important}
 [data-theme="dark"] .band.top img{object-fit:cover!important;object-position:center bottom!important}
+
+/* theme switch: circular reveal from the toggle */
+html.thm-vt nav.topbar{view-transition-name:none}
+html.thm-vt::view-transition-old(root),html.thm-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.thm-vt::view-transition-old(root){z-index:1}
+html.thm-vt::view-transition-new(root){z-index:2}
+.thm.spin svg{animation:thmSpin .75s cubic-bezier(.7,0,.2,1)}
+.thm.spin{animation:thmPop .75s cubic-bezier(.7,0,.2,1)}
+@keyframes thmSpin{from{rotate:-180deg}to{rotate:0deg}}
+@keyframes thmPop{40%{transform:scale(.85)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.thm.spin,.thm.spin svg{animation:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2426,4 +2437,12 @@ html[data-theme="dark"]{--ink:#111111;--ink-2:#1a1a1a;--ink-3:#2b2b2b;--paper:#e
 </script>
 <script>(()=>{const b=document.getElementById('thm');if(!b)return;const r=document.documentElement;
   const sync=()=>{const d=r.dataset.theme==='dark';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');b.title=d?'Light mode':'Dark mode'};sync();
-  b.onclick=()=>{const d=r.dataset.theme!=='dark';r.classList.add('thm-anim');if(d)r.dataset.theme='dark';else delete r.dataset.theme;try{localStorage.setItem('seeds-theme',d?'dark':'light')}catch(e){}sync();setTimeout(()=>r.classList.remove('thm-anim'),450)}})();</script>
+  const apply=d=>{if(d)r.dataset.theme='dark';else delete r.dataset.theme;try{localStorage.setItem('seeds-theme',d?'dark':'light')}catch(e){}sync()};
+  b.onclick=()=>{const d=r.dataset.theme!=='dark';b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');
+    const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!document.startViewTransition||RM){r.classList.add('thm-anim');apply(d);setTimeout(()=>r.classList.remove('thm-anim'),450);return}
+    const q=b.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    r.classList.add('thm-vt');const t=document.startViewTransition(()=>apply(d));
+    t.ready.then(()=>{r.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:750,easing:'cubic-bezier(.7,0,.2,1)',pseudoElement:'::view-transition-new(root)'});
+      r.animate({filter:['none','blur(2px) brightness(.9)'],transform:['scale(1)','scale(.985)']},{duration:750,easing:'cubic-bezier(.7,0,.2,1)',pseudoElement:'::view-transition-old(root)'})}).catch(()=>{});
+    t.finished.finally(()=>r.classList.remove('thm-vt'))}})();</script>
