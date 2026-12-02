@@ -37,7 +37,7 @@ a{color:inherit}
 :root{--maxw:100%;--gut:max(16px,env(safe-area-inset-left,0px))}
 @media (min-width:821px){:root{--gut:clamp(32px,4.5vw,96px)}}
 .wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
-.frog{display:inline-block;background:var(--c,var(--paper));-webkit-mask:url(frog.png) center/contain no-repeat;mask:url(frog.png) center/contain no-repeat;aspect-ratio:260/340}
+.frog{display:inline-block;background:var(--c,var(--paper));-webkit-mask:url(frog.webp) center/contain no-repeat;mask:url(frog.webp) center/contain no-repeat;aspect-ratio:260/340}
 .tag{display:inline-flex;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px dashed currentColor;opacity:.75;padding:1px 6px;border-radius:3px;white-space:nowrap;vertical-align:middle}
 h2{font:900 clamp(30px,4vw,46px)/1 var(--display);letter-spacing:-.035em;margin:0;text-wrap:balance}
 h3{font:800 24px/1.05 var(--display);letter-spacing:-.025em;margin:0}
@@ -533,7 +533,7 @@ footer{padding-block:40px 44px;border-top:1px solid var(--ink-3)}
 .avs label{cursor:pointer;width:52px;height:52px;border-radius:12px;background:var(--ink-2);border:2px solid var(--ink-3);display:grid;place-items:center;transition:.2s}
 .avs input:checked + label{border-color:var(--paper);transform:translateY(-2px)}
 .avs input:focus-visible + label{outline:2px solid var(--red);outline-offset:2px}
-.av{display:inline-block;height:36px;aspect-ratio:260/340;background:var(--c);-webkit-mask:url(frog.png) center/contain no-repeat;mask:url(frog.png) center/contain no-repeat}
+.av{display:inline-block;height:36px;aspect-ratio:260/340;background:var(--c);-webkit-mask:url(frog.webp) center/contain no-repeat;mask:url(frog.webp) center/contain no-repeat}
 .acct .err{margin:0;color:var(--red);font-size:13px}
 .me{display:flex;gap:12px;align-items:center}
 .me .badge-av{width:52px;height:52px;border-radius:12px;background:var(--ink-2);display:grid;place-items:center;border:2px solid var(--c);flex:none}
@@ -602,7 +602,7 @@ footer{padding-block:40px 44px;border-top:1px solid var(--ink-3)}
 .tm-art .frog,.tm-art img{width:62%;aspect-ratio:1;height:auto;border-radius:50%;background:#f3f2ef;border:3px solid var(--red);box-shadow:0 0 0 5px var(--ink-2),0 12px 30px -8px rgba(240,0,0,.5);object-fit:cover;transition:transform .35s var(--ease)}
 .tm-art .frog{-webkit-mask:none;mask:none;display:grid;place-items:center;background:#2b1516}
 .tm-art img{display:block}
-.tm-art .frog::before{content:"";width:62%;height:78%;background:var(--red);-webkit-mask:url(frog.png) center/contain no-repeat;mask:url(frog.png) center/contain no-repeat}
+.tm-art .frog::before{content:"";width:62%;height:78%;background:var(--red);-webkit-mask:url(frog.webp) center/contain no-repeat;mask:url(frog.webp) center/contain no-repeat}
 .tm:hover .tm-art .frog,.tm:hover .tm-art img{transform:scale(1.05) rotate(-3deg)}
 .tm-body{display:grid;gap:4px;padding:16px 16px 12px;flex:1;text-align:center}
 .tm-body strong{font:800 18px/1.1 var(--display);color:var(--red);text-transform:uppercase;letter-spacing:-.01em}
@@ -836,7 +836,7 @@ footer{padding-block:40px 44px;border-top:1px solid var(--ink-3)}
 .sv-cta{flex:none}
 @media (max-width:480px){.sv-head{flex-direction:column;align-items:flex-start}}
 /* services: banner + text tabs + package card grid */
-.sz-ban{position:relative;overflow:hidden;border-radius:14px;min-height:clamp(220px,24vw,320px);display:flex;align-items:center;padding:clamp(24px,4vw,56px);background:linear-gradient(90deg,var(--ink) 30%,rgba(20,21,20,.55) 60%,rgba(20,21,20,.1)),url(featured.jpg) 70% 45%/cover;isolation:isolate}
+.sz-ban{position:relative;overflow:hidden;border-radius:14px;min-height:clamp(220px,24vw,320px);display:flex;align-items:center;padding:clamp(24px,4vw,56px);background:linear-gradient(90deg,var(--ink) 30%,rgba(20,21,20,.55) 60%,rgba(20,21,20,.1)),url(featured.webp) 70% 45%/cover;isolation:isolate}
 .sz-ban::before{content:"";position:absolute;left:-5%;bottom:-14px;width:62%;height:26px;background:var(--red);transform:rotate(-1.5deg);opacity:.95;z-index:-1;-webkit-mask:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
 .sz-ban::after{content:"";position:absolute;inset:0;background:var(--kawung) center/40px 40px;opacity:.06;z-index:-1;-webkit-mask:linear-gradient(90deg,#000,transparent 60%);mask:linear-gradient(90deg,#000,transparent 60%)}
 .sz-ban-tx{display:grid;gap:12px;justify-items:start;max-width:480px}
@@ -865,7 +865,7 @@ footer{padding-block:40px 44px;border-top:1px solid var(--ink-3)}
 .sz-empty{grid-column:1/-1;color:var(--muted);text-align:center;padding:40px 0}
 @media (max-width:1100px){.sz-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.sz-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .sz-ban{display:block;min-height:0;padding:calc(50vw - 8px) 18px 22px;background:linear-gradient(180deg,rgba(27,28,27,0) calc(50vw - 90px),var(--ink-2) calc(50vw + 6px)),url(featured.jpg) 60% 0/auto calc(50vw + 30px) no-repeat,var(--ink-2)}
+ .sz-ban{display:block;min-height:0;padding:calc(50vw - 8px) 18px 22px;background:linear-gradient(180deg,rgba(27,28,27,0) calc(50vw - 90px),var(--ink-2) calc(50vw + 6px)),url(featured.webp) 60% 0/auto calc(50vw + 30px) no-repeat,var(--ink-2)}
  .sz-ban::after{display:none}.sz-ban::before{width:80%;height:14px;bottom:-6px}
  .sz-ban-tx{gap:10px}.sz-ban h2{font-size:44px}.sz-ban p{font-size:14px}.sz-ban .btn{padding:10px 20px;font-size:13px}
  .sz-eye{font-size:10px}
@@ -1508,7 +1508,7 @@ details[open] .tos-pl::after{transform:none}
 
 
 
-<div class="band top" data-pg="home" id="top"><img class="par" src="hero2.jpg" alt="Manga-style illustration of a pink-haired swordswoman in a red kimono raising a katana, with grayscale close-ups behind her" style="object-position:60% 12%"><span class="cap">Seeds Studio · Jogja</span><span class="lbar" aria-hidden="true"><i></i></span></div>
+<div class="band top" data-pg="home" id="top"><img class="par" src="hero2.webp" alt="Manga-style illustration of a pink-haired swordswoman in a red kimono raising a katana, with grayscale close-ups behind her" style="object-position:60% 12%"><span class="cap">Seeds Studio · Jogja</span><span class="lbar" aria-hidden="true"><i></i></span></div>
 
 <section class="intro" id="tentang" data-pg="home">
   <i class="batik l" aria-hidden="true"></i><i class="batik r" aria-hidden="true"></i>
@@ -1574,7 +1574,7 @@ details[open] .tos-pl::after{transform:none}
         </div>
       </article>
       <article class="tm"><span class="tm-no">04</span>
-        <div class="tm-art"><img src="nel.jpg" alt="Nel's profile picture" style="object-position:50% 30%"></div>
+        <div class="tm-art"><img src="nel.webp" alt="Nel's profile picture" style="object-position:50% 30%"></div>
         <div class="tm-body"><strong>Nel</strong><span>Anime Illustration Artist</span></div>
         <div class="tm-soc">
           <a href="https://x.com" target="_blank" rel="noopener" aria-label="X Nel"><svg><use href="#i-x"/></svg><em>@nel</em></a>
@@ -1582,7 +1582,7 @@ details[open] .tos-pl::after{transform:none}
         </div>
       </article>
       <article class="tm"><span class="tm-no">05</span>
-        <div class="tm-art"><img src="defran.jpg" alt="Defran's profile picture"></div>
+        <div class="tm-art"><img src="defran.webp" alt="Defran's profile picture"></div>
         <div class="tm-body"><strong>Defran</strong><span>Anime Illustration &amp; Background Artist</span></div>
         <div class="tm-soc">
           <a href="https://www.instagram.com/dfanz__/" target="_blank" rel="noopener" aria-label="Instagram Defran (@dfanz__)"><svg><use href="#i-ig"/></svg><em>@dfanz__</em></a>
@@ -1604,7 +1604,7 @@ details[open] .tos-pl::after{transform:none}
 
 <main id="gacha" class="gacha" hidden>
   <div class="g-bg" aria-hidden="true">
-    <img src="featured.jpg" alt="">
+    <img src="featured.webp" alt="">
   </div>
   <div class="g-dim" aria-hidden="true"></div>
 
@@ -1729,7 +1729,7 @@ details[open] .tos-pl::after{transform:none}
   <div class="wrap lg-grid">
     <button type="button" class="lg-x" id="lg-x" aria-label="Close">×</button>
     <div class="lg-art">
-      <img src="featured.jpg" alt="" aria-hidden="true">
+      <img src="featured.webp" alt="" aria-hidden="true">
       <div class="lg-copy">
         <i class="frog" aria-hidden="true"></i>
         <h2>One account,<br>one chance<span class="dot">.</span></h2>
@@ -1779,12 +1779,12 @@ details[open] .tos-pl::after{transform:none}
     /* one card per package or sample; img can be any size (it is never cropped). no img = frog placeholder */
     const CATS=[['all','All'],['l2d','Live2D'],['il','Illustration'],['bg','Background'],['stg','Stinger']];
     const PK=[
-      {c:'l2d',t:'Full Body Live2D Model',img:'girl.jpg',p:'Rp 7,500,000',d:'Full VTuber model from art to rigging, tracking-ready for VTube Studio.',inc:['Art + rigging','Toggle expressions','.moc3 + PSD','4–8 weeks']},
-      {c:'l2d',t:'Half Body Live2D Model',img:'nel.jpg',p:'Rp 4,500,000',d:'Waist-up model for streaming and chatting, with smooth head and body movement.',inc:['Art + rigging','4 expressions','.moc3 + PSD','3–6 weeks']},
-      {c:'il',t:'Illustration + Background',img:'featured.jpg',p:'Rp 1,500,000',d:'Your character in a fully painted scene, great for key visuals and banners.',inc:['Character + scene','Full render','Hi-res PNG','2–3 weeks']},
-      {c:'il',t:'Character Illustration',img:'hand.jpg',p:'Rp 650,000',d:'Anime-style character art, from bust to full body, with simple background.',inc:['Bust to full body','Full render','Hi-res PNG','1–2 weeks']},
-      {c:'bg',t:'Stream Background',img:'street.jpg',p:'Rp 900,000',d:'A 16:9 room or scene for your stream, layered so it can move with parallax.',inc:['16:9 scene','Layered PSD','Day / night','2–3 weeks']},
-      {c:'bg',t:'Scene Background',img:'samurai.jpg',p:'Rp 1,200,000',d:'Detailed story or fantasy scenes for illustrations, MVs and covers.',inc:['Any ratio','Layered PSD','Hi-res PNG','2–4 weeks']},
+      {c:'l2d',t:'Full Body Live2D Model',img:'girl.webp',p:'Rp 7,500,000',d:'Full VTuber model from art to rigging, tracking-ready for VTube Studio.',inc:['Art + rigging','Toggle expressions','.moc3 + PSD','4–8 weeks']},
+      {c:'l2d',t:'Half Body Live2D Model',img:'nel.webp',p:'Rp 4,500,000',d:'Waist-up model for streaming and chatting, with smooth head and body movement.',inc:['Art + rigging','4 expressions','.moc3 + PSD','3–6 weeks']},
+      {c:'il',t:'Illustration + Background',img:'featured.webp',p:'Rp 1,500,000',d:'Your character in a fully painted scene, great for key visuals and banners.',inc:['Character + scene','Full render','Hi-res PNG','2–3 weeks']},
+      {c:'il',t:'Character Illustration',img:'hand.webp',p:'Rp 650,000',d:'Anime-style character art, from bust to full body, with simple background.',inc:['Bust to full body','Full render','Hi-res PNG','1–2 weeks']},
+      {c:'bg',t:'Stream Background',img:'street.webp',p:'Rp 900,000',d:'A 16:9 room or scene for your stream, layered so it can move with parallax.',inc:['16:9 scene','Layered PSD','Day / night','2–3 weeks']},
+      {c:'bg',t:'Scene Background',img:'samurai.webp',p:'Rp 1,200,000',d:'Detailed story or fantasy scenes for illustrations, MVs and covers.',inc:['Any ratio','Layered PSD','Hi-res PNG','2–4 weeks']},
       {c:'stg',t:'Logo Stinger',p:'Rp 500,000',soon:1,d:'A 1–2 second transition built around your logo, ready for OBS.',inc:['1–2 seconds','Transparent WebM','OBS ready','1–2 weeks']},
       {c:'stg',t:'Mascot Stinger',p:'Rp 750,000',soon:1,d:'Your mascot or chibi animated into a short stream transition.',inc:['1–2 seconds','Transparent WebM','Sound optional','2–3 weeks']}];
     const name=Object.fromEntries(CATS),tabs=document.getElementById('sz-tabs'),grid=document.getElementById('sz-grid');
@@ -1806,18 +1806,18 @@ details[open] .tos-pl::after{transform:none}
   /* ---------- portofolio ---------- */
   (()=>{/* gallery */
     const A={
-      defran:{n:'Defran',r:'Anime Illustration & Background Artist',pic:'defran.jpg'},
-      nel:{n:'Nel',r:'Anime Illustration Artist',pic:'nel.jpg'},
+      defran:{n:'Defran',r:'Anime Illustration & Background Artist',pic:'defran.webp'},
+      nel:{n:'Nel',r:'Anime Illustration Artist',pic:'nel.webp'},
       imoo:{n:'Imoo',r:'VTuber & Illustration Artist'},
       zuno:{n:'Zuno',r:'Rigger & Animator'},
       michael:{n:'Michael',r:'Founder & Art Director'}};
     const W=[
-      {t:'Midnight Ramen',a:'defran',m:'Illustration + Background',y:2026,img:'featured.jpg',ar:1.725},
-      {t:'Red Blade',a:'nel',m:'Anime Illustration',y:2026,img:'nel-blade.jpg',ar:2},
-      {t:'Station Gate',a:'defran',m:'Background',y:2026,img:'defran-station.jpg',ar:1.778},
-      {t:'Forest Stream',a:'defran',m:'Background',y:2026,img:'defran-stream.jpg',ar:1.778},
-      {t:'Mossy Statue',a:'defran',m:'Background',y:2026,img:'defran-statue.jpg',ar:1.778},
-      {t:'Summer Veranda',a:'defran',m:'Background',y:2026,img:'defran-veranda.jpg',ar:2.1},
+      {t:'Midnight Ramen',a:'defran',m:'Illustration + Background',y:2026,img:'featured.webp',ar:1.725},
+      {t:'Red Blade',a:'nel',m:'Anime Illustration',y:2026,img:'nel-blade.webp',ar:2},
+      {t:'Station Gate',a:'defran',m:'Background',y:2026,img:'defran-station.webp',ar:1.778},
+      {t:'Forest Stream',a:'defran',m:'Background',y:2026,img:'defran-stream.webp',ar:1.778},
+      {t:'Mossy Statue',a:'defran',m:'Background',y:2026,img:'defran-statue.webp',ar:1.778},
+      {t:'Summer Veranda',a:'defran',m:'Background',y:2026,img:'defran-veranda.webp',ar:2.1},
       {soon:1,ar:1.2},{soon:1,ar:1.2},{soon:1,ar:1.2}];
     const gal=document.getElementById('gal'),lb=document.getElementById('pf-lb');
     if(!gal)return;
