@@ -1629,6 +1629,12 @@ body.menu-open .bgm,body.lg-open .bgm{opacity:0;pointer-events:none}
 @media (min-width:821px){#tim .tstage{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:clamp(440px,calc(100svh - 190px),760px)}
 #tim .t-model{height:clamp(440px,calc(100svh - 190px),760px)}
 #tim .t-info{max-width:480px}}
+
+/* team: unfinished (lineart) model */
+.t-model:has(img.wip) .t-big{opacity:.3}
+.t-wip{position:absolute;z-index:3;bottom:-30px;left:50%;translate:-50% 0;white-space:nowrap;padding:5px 10px;border:1.5px dashed var(--red);border-radius:99px;background:var(--ink);font:600 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.t-model img.wip{filter:none}
+[data-theme="dark"] .t-model img.wip{filter:invert(1) brightness(.92)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2546,7 +2552,7 @@ body.menu-open .bgm,body.lg-open .bgm{opacity:0;pointer-events:none}
 <script>(()=>{const sel=document.getElementById('tsel'),st=document.getElementById('tstage');if(!sel||!st)return;
   const T=[
     {n:'Michael',r:'Founder & Art Director, Designer',pic:null,model:null,d:'Founder and art director of Seeds Studio. Michael sets the look of every project and keeps each piece in the Seeds style, from the first sketch to the final file.',soc:[['x','https://x.com','@michael'],['ig','https://instagram.com','@michael']]},
-    {n:'Imoo',r:'VTuber Artist, Illustration Artist',pic:null,model:null,d:'VTuber and illustration artist. Imoo designs characters and turns them into stream-ready VTuber art.',soc:[['x','https://x.com','@imoo'],['ig','https://instagram.com','@imoo']]},
+    {n:'Imoo',r:'VTuber Artist, Illustration Artist',pic:null,model:'imoo-model.webp',wip:1,d:'VTuber and illustration artist. Imoo designs characters and turns them into stream-ready VTuber art.',soc:[['x','https://x.com','@imoo'],['ig','https://instagram.com','@imoo']]},
     {n:'Zuno',r:'Rigger, Animator',pic:null,model:null,d:'Rigger and animator. Zuno brings Live2D models to life with natural movement, expressions and physics.',soc:[['x','https://x.com','@zuno'],['ig','https://instagram.com','@zuno']]},
     {n:'Nel',r:'Anime Illustration Artist',pic:'nel.webp',model:'nel-model.webp',d:'Anime illustration artist. Nel draws bold, expressive characters with clean lines and strong color.',soc:[['x','https://x.com','@nel'],['ig','https://instagram.com','@nel']]},
     {n:'Defran',r:'Anime Illustration & Background Artist',pic:'defran.webp',model:'defran-model.webp',d:'Anime illustration and background artist. Defran paints detailed scenes and moody backgrounds, from night streets to quiet forests.',soc:[['ig','https://www.instagram.com/dfanz__/','@dfanz__']]}];
@@ -2554,7 +2560,7 @@ body.menu-open .bgm,body.lg-open .bgm{opacity:0;pointer-events:none}
   const av=m=>m.pic?`<img src="${m.pic}" alt="">`:`<i class="frog" aria-hidden="true"></i>`;
   sel.innerHTML=T.map((m,i)=>`<button type="button" role="tab" data-i="${i}" aria-selected="false"><span class="ts-av">${av(m)}</span><span class="ts-no">${String(i+1).padStart(2,'0')}</span><span class="ts-n"><small>${String(i+1).padStart(2,'0')}</small><b>${m.n}</b><em>${m.r}</em></span></button>`).join('');
   const show=i=>{const m=T[i];sel.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-selected',String(k===i)));const cb=sel.children[i];if(cb&&sel.scrollWidth>sel.clientWidth)sel.scrollTo({left:cb.offsetLeft-(sel.clientWidth-cb.offsetWidth)/2,behavior:'smooth'});
-    st.innerHTML=`<div class="t-model${m.model?'':' soon'}"><span class="t-big" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${m.model?`<img src="${m.model}" alt="${m.n}'s character model">`:`<div class="t-ph"><i class="frog" aria-hidden="true"></i><small>Model coming soon</small></div>`}<span class="t-floor" aria-hidden="true"></span></div>
+    st.innerHTML=`<div class="t-model${m.model?'':' soon'}"><span class="t-big" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${m.model?`<img src="${m.model}"${m.wip?' class="wip"':''} alt="${m.n}'s character model">${m.wip?'<span class="t-wip">Work in progress</span>':''}`:`<div class="t-ph"><i class="frog" aria-hidden="true"></i><small>Model coming soon</small></div>`}<span class="t-floor" aria-hidden="true"></span></div>
       <div class="t-info"><span class="t-no">${String(i+1).padStart(2,'0')} / ${String(T.length).padStart(2,'0')}</span><h3>${m.n}<span class="dot">.</span></h3><span class="t-role">${m.r}</span><p>${m.d}</p>${document.querySelector(`#pv-tabs button[data-f="${m.n.toLowerCase()}"]`)?`<a class="t-works" href="#karya" data-f="${m.n.toLowerCase()}"><span>See ${m.n}'s works</span><i aria-hidden="true">→</i></a>`:`<span class="t-works off"><span>${m.n}'s works coming soon</span></span>`}
         <div class="t-soc"><small>Find ${m.n} on</small>${m.soc.map(([k,u,h])=>`<a href="${u}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-${k}"/></svg><span><b>${NM[k]}</b><em>${h}</em></span><i aria-hidden="true">↗</i></a>`).join('')}</div></div>`;
     const tw=st.querySelector('a.t-works');if(tw)tw.onclick=()=>{const f=tw.dataset.f;setTimeout(()=>{const b=document.querySelector(`#pv-tabs button[data-f="${f}"]`);if(b)b.click()},60)};
